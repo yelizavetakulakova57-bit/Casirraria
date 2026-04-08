@@ -1,0 +1,12 @@
+Items: {
+	SlotMachine: {
+		Tooltip:
+			'''
+			[c/00FFFF:Дэп-машина]
+			[c/FF1493:Ставь монеты, соси шляпу]
+			'''
+		DisplayName: "[c/FF0000:И][c/FF7F00:г][c/FFFF00:р][c/00FF00:о][c/0000FF:в][c/4B0082:о][c/9400D3:й] [c/FF0000:а][c/FF7F00:в][c/FFFF00:т][c/00FF00:о][c/0000FF:м][c/4B0082:а][c/9400D3:т]"
+	}
+}
+
+// Tiles.SlotMachineTile.MapEntry: Mods.Casirraria.Tiles.SlotMachineTile.MapEntry

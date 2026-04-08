@@ -1,0 +1,8 @@
+Items: {
+	SlotMachine: {
+		Tooltip: ""
+		DisplayName: Slot Machine
+	}
+}
+
+Tiles.SlotMachineTile.MapEntry: Mods.Casirraria.Tiles.SlotMachineTile.MapEntry
