@@ -1,57 +1,78 @@
 using Microsoft.Xna.Framework;
-using System.Collections.Generic;
 using Terraria;
 using Terraria.ModLoader;
 using Terraria.UI;
+using System.Collections.Generic;
 
 namespace Casirraria.Content.Systems
 {
+    public enum SlotType
+    {
+        Crimson = 0,
+        Skeletron = 1,
+        Hallowed = 2,
+        Luminite = 3
+    }
+
     public class SlotUISystem : ModSystem
     {
-        internal UserInterface MyInterface;
-        internal SlotUIState MyState;
+        internal static UserInterface SlotInterface;
+        internal static UIState CurrentState;
+
+        private static GameTime _lastUpdate;
 
         public override void Load()
         {
-            if (!Main.dedServ)
-            {
-                MyInterface = new UserInterface();
-                MyState = new SlotUIState();
-                MyState.Activate();
-            }
+            SlotInterface = new UserInterface();
         }
 
-        public static void ShowUI()
+        public override void Unload()
         {
-            var system = ModContent.GetInstance<SlotUISystem>();
-            system.MyInterface?.SetState(system.MyState);
+            SlotInterface = null;
+            CurrentState = null;
+        }
+
+        // 🔥 ГЛАВНЫЙ МЕТОД ОТКРЫТИЯ
+        public static void OpenUI(SlotType type)
+        {
+            // ❗ не открывать, если уже открыт
+            if (CurrentState != null)
+                return;
+
+            UIState newState = type switch
+            {
+                SlotType.Crimson => new SlotUIState1(),
+                SlotType.Skeletron => new SlotUIState2(),
+                SlotType.Hallowed => new SlotUIState3(),
+                SlotType.Luminite => new SlotUIState4(),
+                _ => null
+            };
+
+            if (newState == null)
+                return;
+
+            CurrentState = newState;
+            CurrentState.Activate();
+            SlotInterface?.SetState(CurrentState);
         }
 
         public static void CloseUI()
         {
-            var system = ModContent.GetInstance<SlotUISystem>();
-            system.MyInterface?.SetState(null);
-        }
-
-        public static void ToggleUI()
-        {
-            var system = ModContent.GetInstance<SlotUISystem>();
-
-            if (system.MyInterface?.CurrentState == null)
-                system.MyInterface?.SetState(system.MyState);
-            else
-                system.MyInterface?.SetState(null);
+            SlotInterface?.SetState(null);
+            CurrentState = null;
         }
 
         public override void UpdateUI(GameTime gameTime)
         {
-            if (MyInterface?.CurrentState != null)
-                MyInterface.Update(gameTime);
+            _lastUpdate = gameTime;
+
+            if (SlotInterface?.CurrentState != null)
+                SlotInterface.Update(gameTime);
         }
 
         public override void ModifyInterfaceLayers(List<GameInterfaceLayer> layers)
         {
-            int index = layers.FindIndex(layer => layer.Name.Equals("Vanilla: Mouse Text"));
+            int index = layers.FindIndex(layer => layer.Name == "Vanilla: Mouse Text");
 
             if (index != -1)
             {
@@ -59,16 +80,14 @@ namespace Casirraria.Content.Systems
                     "Casirraria: Slot UI",
                     delegate
                     {
-                        if (MyInterface?.CurrentState != null)
+                        if (SlotInterface?.CurrentState != null)
                         {
-                            // FIX для tModLoader 1.4.4+
-                            MyInterface.Draw(Main.spriteBatch, new GameTime());
+                            SlotInterface.Draw(Main.spriteBatch, _lastUpdate);
                         }
-
                         return true;
                     },
-                    InterfaceScaleType.UI)
-                );
+                    InterfaceScaleType.UI
+                ));
             }
         }
     }
