@@ -1,34 +1,76 @@
 Items: {
 	SlotMachine: {
-		Tooltip: ""
 		DisplayName: Slot Machine
+		Tooltip:
+			'''
+			[c/00FFFF:The very first one]
+			[c/FF1493:Place your coins and pray]
+			'''
 	}
 
 	SlotMachineItem1: {
-		DisplayName: Slot Machine Item1
-		Tooltip: ""
+		DisplayName: Crimson Fuss
+		Tooltip:
+			'''
+			Pays small, but often
+			[c/FF69B4:With love from vatrushki_world]
+			'''
 	}
 
 	SlotMachineItem2: {
-		DisplayName: Slot Machine Item2
-		Tooltip: ""
+		DisplayName: Bony Slots
+		Tooltip:
+			'''
+			Pays every now and then
+			[c/FF69B4:With love from vatrushki_world]
+			'''
 	}
 
 	SlotMachineItem3: {
-		DisplayName: Slot Machine Item3
-		Tooltip: ""
+		DisplayName: Holy Zeus Machine
+		Tooltip:
+			'''
+			Pays rarely, but well
+			[c/FF69B4:With love from vatrushki_world]
+			'''
 	}
 
 	SlotMachineItem4: {
-		DisplayName: Slot Machine Item4
-		Tooltip: ""
+		DisplayName: Lunar Slot Machine
+		Tooltip:
+			'''
+			Almost never pays. But when it does...
+			[c/FF69B4:With love from vatrushki_world]
+			'''
 	}
 }
 
 Tiles: {
-	SlotMachineTile.MapEntry: Mods.Casirraria.Tiles.SlotMachineTile.MapEntry
-	SlotMachineTile4.MapEntry: Slot Machine Tile4
-	SlotMachineTile3.MapEntry: Slot Machine Tile3
-	SlotMachineTile2.MapEntry: Slot Machine Tile2
-	SlotMachineTile1.MapEntry: Slot Machine Tile1
+	SlotMachineTile.MapEntry: Slot Machine
+	SlotMachineTile1.MapEntry: Crimson Fuss
+	SlotMachineTile2.MapEntry: Bony Slots
+	SlotMachineTile3.MapEntry: Holy Zeus Machine
+	SlotMachineTile4.MapEntry: Lunar Slot Machine
+}
+
+RecipeGroups.EvilBar: Crimtane or Demonite Bar
+
+UI: {
+	Balance: On you:
+	Win: Win: {0}
+	Jackpot: JACKPOT! {0}
+	MascotWin: V FOR VATRUSHKI! {0}
+	AutoOn: "Auto: on"
+	AutoOff: "Auto: off"
+	Lose1: One more, the jackpot is coming for sure
+	Lose2: Another deposit?
+	Lose3: Your jackpot is still ahead
+	NoMoney: Not enough coins!
+
+	Coins: {
+		Platinum: "{0} platinum"
+		Gold: "{0} gold"
+		Silver: "{0} silver"
+		Copper: "{0} copper"
+	}
 }

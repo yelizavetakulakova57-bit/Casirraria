@@ -1,0 +1,76 @@
+Items: {
+	SlotMachine: {
+		DisplayName: Игровой автомат
+		Tooltip:
+			'''
+			[c/00FFFF:Дэп-машина]
+			[c/FF1493:Ставь монеты, соси шляпу]
+			'''
+	}
+
+	SlotMachineItem1: {
+		DisplayName: Багряная Возня
+		Tooltip:
+			'''
+			Платит понемногу, зато часто
+			[c/FF69B4:С любовью от vatrushki_world]
+			'''
+	}
+
+	SlotMachineItem2: {
+		DisplayName: Костлявая Бурмалда
+		Tooltip:
+			'''
+			Платит через раз на третий
+			[c/FF69B4:С любовью от vatrushki_world]
+			'''
+	}
+
+	SlotMachineItem3: {
+		DisplayName: Святая Зевсятинка
+		Tooltip:
+			'''
+			Платит редко, но метко
+			[c/FF69B4:С любовью от vatrushki_world]
+			'''
+	}
+
+	SlotMachineItem4: {
+		DisplayName: Лунная деп-машина
+		Tooltip:
+			'''
+			Почти никогда не платит. Но если уж заплатит...
+			[c/FF69B4:С любовью от vatrushki_world]
+			'''
+	}
+}
+
+Tiles: {
+	SlotMachineTile.MapEntry: Игровой автомат
+	SlotMachineTile1.MapEntry: Багряная Возня
+	SlotMachineTile2.MapEntry: Костлявая Бурмалда
+	SlotMachineTile3.MapEntry: Святая Зевсятинка
+	SlotMachineTile4.MapEntry: Лунная деп-машина
+}
+
+RecipeGroups.EvilBar: Багрянтиновый или демонитовый слиток
+
+UI: {
+	Balance: С собой:
+	Win: Выигрыш: {0}
+	Jackpot: ДЖЕКПОТ! {0}
+	MascotWin: V ЗНАЧИТ ВАТРУШКИ! {0}
+	AutoOn: "Авто: вкл"
+	AutoOff: "Авто: выкл"
+	Lose1: Давай ещё, ща точно джекпот
+	Lose2: Додеп?
+	Lose3: Да у тебя ещё будет джекпот
+	NoMoney: Не хватает монет!
+
+	Coins: {
+		Platinum: "{0} платины"
+		Gold: "{0} золота"
+		Silver: "{0} серебра"
+		Copper: "{0} меди"
+	}
+}

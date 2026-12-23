@@ -1,94 +1,135 @@
+using System.Collections.Generic;
+using Casirraria.Content.Machines;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Audio;
+using Microsoft.Xna.Framework.Graphics;
 using Terraria;
+using Terraria.Audio;
+using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.UI;
-using System.Collections.Generic;
 
 namespace Casirraria.Content.Systems
 {
-    public enum SlotType
-    {
-        Crimson = 0,
-        Skeletron = 1,
-        Hallowed = 2,
-        Luminite = 3
-    }
-
+    /// <summary> Opens, closes and draws the slot machine window. </summary>
+    [Autoload(Side = ModSide.Client)]
     public class SlotUISystem : ModSystem
     {
-        internal static UserInterface SlotInterface;
-        internal static UIState CurrentState;
+        private const float MaxDistance = 10 * 16;
 
-        private static GameTime _lastUpdate;
+        private static UserInterface ui;
+        private static SlotUIState state;
+        private static Point machine;
+        private static Point machineSize;
+        private static int machineType;
+        private static GameTime lastUpdate;
 
         public override void Load()
         {
-            SlotInterface = new UserInterface();
+            ui = new UserInterface();
+            PreloadAssets();
+        }
+
+        // Everything the window needs is loaded together with the mod. Loading on first use would
+        // freeze the game for a moment and fail if the mod file was rebuilt while playing.
+        private static void PreloadAssets()
+        {
+            foreach (SlotMachineDef def in SlotMachineDef.All)
+            {
+                ModContent.Request<Texture2D>(def.FrameTexture);
+                foreach (string button in new[] { "Spin", "Plus", "Minus" })
+                    ModContent.Request<Texture2D>(def.ButtonTexture(button));
+                for (int s = 0; s < def.Symbols.Length; s++)
+                    ModContent.Request<Texture2D>(def.SymbolTexture(s));
+            }
+
+            foreach (string coin in new[] { "Silver", "Gold", "Platinum" })
+                ModContent.Request<Texture2D>(SlotMachineDef.CoinTexture(coin));
+
+            foreach (string sound in new[] { "SpinLoop", "LineWin", "JackpotMusic" })
+                ModContent.Request<SoundEffect>(SlotMachineDef.Sound(sound));
         }
 
         public override void Unload()
         {
-            SlotInterface = null;
-            CurrentState = null;
+            ui = null;
+            state = null;
+            lastUpdate = null;
         }
 
-        // 🔥 ГЛАВНЫЙ МЕТОД ОТКРЫТИЯ
-        public static void OpenUI(SlotType type)
+        public static void Open(SlotMachineDef def, Point topLeft, Point size, int tileType)
         {
-            // ❗ не открывать, если уже открыт
-            if (CurrentState != null)
+            bool sameMachine = state != null && machine == topLeft;
+            Close();
+            if (sameMachine)
                 return;
 
-            UIState newState = type switch
-            {
-                SlotType.Crimson => new SlotUIState1(),
-                SlotType.Skeletron => new SlotUIState2(),
-                SlotType.Hallowed => new SlotUIState3(),
-                SlotType.Luminite => new SlotUIState4(),
-                _ => null
-            };
+            // Build the window first: if that fails, no half-made window is left behind.
+            var window = new SlotUIState(def);
+            window.Activate();
 
-            if (newState == null)
+            machine = topLeft;
+            machineSize = size;
+            machineType = tileType;
+            Main.playerInventory = false;
+            state = window;
+            ui.SetState(state);
+            SoundEngine.PlaySound(SoundID.MenuOpen);
+        }
+
+        public static void Close()
+        {
+            if (state == null)
                 return;
 
-            CurrentState = newState;
-            CurrentState.Activate();
-            SlotInterface?.SetState(CurrentState);
+            state.FinishNow();
+            state = null;
+            ui.SetState(null);
+            SoundEngine.PlaySound(SoundID.MenuClose);
         }
 
-        public static void CloseUI()
-        {
-            SlotInterface?.SetState(null);
-            CurrentState = null;
-        }
+        // Runs before the character is saved, so a spin in progress is still paid out.
+        public override void PreSaveAndQuit() => Close();
 
         public override void UpdateUI(GameTime gameTime)
         {
-            _lastUpdate = gameTime;
+            lastUpdate = gameTime;
+            if (state == null)
+                return;
 
-            if (SlotInterface?.CurrentState != null)
-                SlotInterface.Update(gameTime);
+            if (ShouldClose())
+                Close();
+            else
+                ui.Update(gameTime);
+        }
+
+        private static bool ShouldClose()
+        {
+            Player player = Main.LocalPlayer;
+            if (player.dead || !player.active || Main.playerInventory)
+                return true;
+
+            Tile tile = Main.tile[machine.X, machine.Y];
+            if (!tile.HasTile || tile.TileType != machineType)
+                return true;
+
+            var area = new Rectangle(machine.X * 16, machine.Y * 16,
+                machineSize.X * 16, machineSize.Y * 16);
+            return player.Distance(Vector2.Clamp(player.Center, area.TopLeft(), area.BottomRight())) > MaxDistance;
         }
 
         public override void ModifyInterfaceLayers(List<GameInterfaceLayer> layers)
         {
             int index = layers.FindIndex(layer => layer.Name == "Vanilla: Mouse Text");
+            if (index == -1)
+                return;
 
-            if (index != -1)
+            layers.Insert(index, new LegacyGameInterfaceLayer("Casirraria: Slot UI", () =>
             {
-                layers.Insert(index, new LegacyGameInterfaceLayer(
-                    "Casirraria: Slot UI",
-                    delegate
-                    {
-                        if (SlotInterface?.CurrentState != null)
-                        {
-                            SlotInterface.Draw(Main.spriteBatch, _lastUpdate);
-                        }
-                        return true;
-                    },
-                    InterfaceScaleType.UI
-                ));
-            }
+                if (state != null && lastUpdate != null)
+                    ui.Draw(Main.spriteBatch, lastUpdate);
+                return true;
+            }, InterfaceScaleType.UI));
         }
     }
 }
