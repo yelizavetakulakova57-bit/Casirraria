@@ -96,6 +96,17 @@ namespace Casirraria.Content.Machines
             return Evaluate(grid);
         }
 
+        /// <summary> Gives a second chance: a spin without a jackpot is rolled again, and only a jackpot replaces it. </summary>
+        public SpinResult SpinLucky(Func<int, int> next)
+        {
+            SpinResult first = Spin(next);
+            if (first.IsJackpot)
+                return first;
+
+            SpinResult second = Spin(next);
+            return second.IsJackpot ? second : first;
+        }
+
         public SpinResult Evaluate(int[,] grid)
         {
             var result = new SpinResult(grid, Reels);

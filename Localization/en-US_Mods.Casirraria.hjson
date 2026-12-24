@@ -53,7 +53,10 @@ Tiles: {
 	SlotMachineTile4.MapEntry: Lunar Slot Machine
 }
 
-RecipeGroups.EvilBar: Crimtane or Demonite Bar
+RecipeGroups: {
+	EvilBar: Crimtane or Demonite Bar
+	GoldBar: Gold or Platinum Bar
+}
 
 UI: {
 	Balance: Carrying:
@@ -73,4 +76,46 @@ UI: {
 		Silver: "{0} silver"
 		Copper: "{0} copper"
 	}
+}
+
+Items.CasinoChip: {
+	DisplayName: Casino Chip
+	Tooltip: Sometimes comes with a win on a slot machine
+}
+
+Items.StreamInvite: {
+	DisplayName: Stream Invite
+	Tooltip:
+		'''
+		Summons Mellboy
+		Only works in hardmode
+		'''
+}
+
+Items.MellboyLuck: {
+	DisplayName: Mellboy's Luck
+	Tooltip:
+		'''
+		Jackpots land more often on slot machines
+		[c/FF69B4:With love from vatrushki_world]
+		'''
+}
+
+NPCs.Mellboy: {
+	DisplayName: Mellboy
+	Bestiary: A money gun in one hand, a hookah in the other. Says the big win is coming any second now.
+	Start: Alright, let's go!
+	Rage: The big win is coming!
+	Vvv: V V V?! WRONG WAY!
+	Taunt1: One more deposit?
+	Taunt2: Catch the cash!
+	Taunt3: Let me take a puff
+	Taunt4: Chat, did you see that?
+}
+
+Projectiles: {
+	Bill.DisplayName: Banknote
+	Steam.DisplayName: Hookah Steam
+	FallingCoin.DisplayName: Coin
+	Seven.DisplayName: Lucky Seven
 }

@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using Casirraria.Content.Machines;
+using Casirraria.Content.Mellboy;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -21,6 +22,9 @@ namespace Casirraria.Content.Systems
     {
         private const int MaxBet = 99;
         private const int LosePhrases = 3;
+
+        // One win out of this many also brings a casino chip.
+        private const int ChipChance = 10;
 
         // How long auto spin shows a result before the next spin, in seconds.
         private const float LosePause = 0.8f;
@@ -185,7 +189,8 @@ namespace Casirraria.Content.Systems
 
             // The stake and the outcome are fixed here; nothing pressed later can change them.
             pendingStake = stake;
-            pending = def.Math.Spin(Main.rand.Next);
+            bool lucky = Main.LocalPlayer.GetModPlayer<CasinoPlayer>().Lucky;
+            pending = lucky ? def.Math.SpinLucky(Main.rand.Next) : def.Math.Spin(Main.rand.Next);
             reels.Start(pending);
             resultText.SetText("");
             spinSound = SoundEngine.PlaySound(new SoundStyle(SlotMachineDef.Sound("SpinLoop")) { IsLooped = true, Volume = 0.5f });
@@ -215,6 +220,8 @@ namespace Casirraria.Content.Systems
                 resultText.SetText(Text(message, Main.ValueToCoins(payout)));
                 resultText.TextColor = mascot ? Color.HotPink : jackpot ? Color.Gold : Color.LightGreen;
                 autoDelay = jackpot ? JackpotPause : WinPause;
+                if (Main.rand.NextBool(ChipChance))
+                    Main.LocalPlayer.QuickSpawnItem(Main.LocalPlayer.GetSource_Misc("SlotMachine"), ModContent.ItemType<CasinoChip>());
                 SoundEngine.PlaySound(new SoundStyle(SlotMachineDef.Sound(jackpot ? "JackpotMusic" : "LineWin")) { Volume = 0.7f });
             }
             else

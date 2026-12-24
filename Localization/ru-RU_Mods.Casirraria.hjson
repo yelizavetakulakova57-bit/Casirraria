@@ -53,7 +53,10 @@ Tiles: {
 	SlotMachineTile4.MapEntry: Лунная деп-машина
 }
 
-RecipeGroups.EvilBar: Багрянтиновый или демонитовый слиток
+RecipeGroups: {
+	EvilBar: Багрянтиновый или демонитовый слиток
+	GoldBar: Золотой или платиновый слиток
+}
 
 UI: {
 	Balance: С собой:
@@ -73,4 +76,46 @@ UI: {
 		Silver: "{0} серебра"
 		Copper: "{0} меди"
 	}
+}
+
+Items.CasinoChip: {
+	DisplayName: Фишка казино
+	Tooltip: Иногда выпадает вместе с выигрышем на автоматах
+}
+
+Items.StreamInvite: {
+	DisplayName: Приглашение на стрим
+	Tooltip:
+		'''
+		Призывает Меллбоя
+		Работает только в хардмоде
+		'''
+}
+
+Items.MellboyLuck: {
+	DisplayName: Фарт Меллбоя
+	Tooltip:
+		'''
+		Джекпоты на автоматах выпадают чаще
+		[c/FF69B4:С любовью от vatrushki_world]
+		'''
+}
+
+NPCs.Mellboy: {
+	DisplayName: Меллбой
+	Bestiary: Деньгомат в одной руке, кальян в другой. Говорит, что сейчас точно занесёт.
+	Start: Ну чё, погнали!
+	Rage: Ща точно занесёт!
+	Vvv: V V V?! НЕ В ТУ СТОРОНУ!
+	Taunt1: Додеп?
+	Taunt2: Лови кэш!
+	Taunt3: Дай-ка затянусь
+	Taunt4: Чат, вы это видели?
+}
+
+Projectiles: {
+	Bill.DisplayName: Купюра
+	Steam.DisplayName: Пар из кальяна
+	FallingCoin.DisplayName: Монета
+	Seven.DisplayName: Семёрка
 }
