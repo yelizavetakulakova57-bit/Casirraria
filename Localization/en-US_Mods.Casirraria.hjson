@@ -43,6 +43,29 @@ Items: {
 			[c/FF69B4:With love from vatrushki_world]
 			'''
 	}
+
+	CasinoChip: {
+		DisplayName: Casino Chip
+		Tooltip: Sometimes comes with a win on a slot machine
+	}
+
+	StreamInvite: {
+		DisplayName: Stream Invite
+		Tooltip:
+			'''
+			Summons Mellboy
+			Only works in hardmode
+			'''
+	}
+
+	MellboyLuck: {
+		DisplayName: Mellboy's Luck
+		Tooltip:
+			'''
+			Jackpots land more often on slot machines
+			[c/FF69B4:With love from vatrushki_world]
+			'''
+	}
 }
 
 Tiles: {
@@ -63,8 +86,8 @@ UI: {
 	Win: Win: {0}
 	Jackpot: JACKPOT! {0}
 	MascotWin: V FOR VATRUSHKI! {0}
-	AutoOn: "Auto: on"
-	AutoOff: "Auto: off"
+	AutoOn: Auto: on
+	AutoOff: Auto: off
 	Lose1: Go again, next one is a jackpot for sure
 	Lose2: One more deposit?
 	Lose3: Your jackpot is still on its way
@@ -78,39 +101,37 @@ UI: {
 	}
 }
 
-Items.CasinoChip: {
-	DisplayName: Casino Chip
-	Tooltip: Sometimes comes with a win on a slot machine
-}
-
-Items.StreamInvite: {
-	DisplayName: Stream Invite
-	Tooltip:
-		'''
-		Summons Mellboy
-		Only works in hardmode
-		'''
-}
-
-Items.MellboyLuck: {
-	DisplayName: Mellboy's Luck
-	Tooltip:
-		'''
-		Jackpots land more often on slot machines
-		[c/FF69B4:With love from vatrushki_world]
-		'''
-}
-
-NPCs.Mellboy: {
-	DisplayName: Mellboy
-	Bestiary: A money gun in one hand, a hookah in the other. Says the big win is coming any second now.
-	Start: Alright, let's go!
-	Rage: The big win is coming!
-	Vvv: V V V?! WRONG WAY!
-	Taunt1: One more deposit?
-	Taunt2: Catch the cash!
-	Taunt3: Let me take a puff
-	Taunt4: Chat, did you see that?
+NPCs: {
+	Mellboy: {
+		DisplayName: Mellboy
+		Bestiary: A money gun in one hand, a hookah in the other. Says the big win is coming any second now.
+		Start: Alright, let's go!
+		Rage: No more mister nice guy!
+		LowLife: No, I'm red already!
+		Vvv: V V V?! WRONG WAY!
+		Kill: Guys, imagine, this is money to him!
+		MoneyGun1: Bam-bam-bam!
+		MoneyGun2: Bam! Bam! Catch the cash!
+		MoneyGun3: Plenty of bills for you!
+		Hookah1: Let me take a puff
+		Hookah2: Hookah time
+		Hookah3: Breathe deeper!
+		Dash1: Om-nom-nom!
+		Dash2: Faster!
+		Dash3: Where are you running?
+		Reels1: One more deposit?
+		Reels2: The big win is coming!
+		Reels3: Spin it, spin it!
+		CoinRain1: Got an umbrella?
+		CoinRain2: Big win! Catch!
+		CoinRain3: It's raining money!
+		Sevens1: Three sevens, guys!
+		Sevens2: What a beauty!
+		Sevens3: Bring in the sevens!
+		SteamRing1: Let's smoke this place up!
+		SteamRing2: Find the way out!
+		SteamRing3: Forgot to air the room
+	}
 }
 
 Projectiles: {

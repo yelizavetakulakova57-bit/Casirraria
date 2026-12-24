@@ -2,7 +2,7 @@
 
 [Русский](README.md) | **English**
 
-A Terraria mod (tModLoader, Terraria 1.4.4) that adds five slot machines. Bet in-game coins, spin the reels, hit the jackpot.
+A Terraria mod (tModLoader, Terraria 1.4.4) that adds five slot machines and a boss. Bet in-game coins, spin the reels, hit the jackpot.
 
 | Crimson Fuss | Bony Slots |
 |:-:|:-:|
@@ -23,6 +23,17 @@ A Terraria mod (tModLoader, Terraria 1.4.4) that adds five slot machines. Bet in
 | Lunar Slot Machine | almost never, but then a mountain of coins | ~9% | 10 Luminite Bars, 15 Wire |
 
 On average the themed machines return about 200% of the bet and the classic one about 173%: this casino is on the player's side.
+
+## Mellboy, the boss
+
+<p align="center"><img src=".github/mellboy.png" width="700"></p>
+
+An early hardmode boss: a head in a cap with a money gun in one hand and a hookah in the other.
+
+- **Summon:** a Stream Invite, made of 5 Casino Chips, 5 Gold or Platinum Bars, 3 Souls of Light and 3 Souls of Night at an Anvil. Chips sometimes come with a win on the slot machines.
+- **First phase:** bursts of banknotes, clouds of steam, dashes.
+- **Second phase:** he spins the reels and attacks with whatever lands: a rain of coins, lucky sevens or a ring of steam. V V V hits him instead.
+- **Reward:** the Mellboy's Luck accessory, which makes jackpots about twice as frequent, chips and sometimes a Slot Machine.
 
 ## Rules
 
@@ -49,6 +60,7 @@ What's new: [changelog.txt](changelog.txt).
 - `Content/Machines`: rules and odds. Independent of the game, so they can be tested separately.
 - `Content/Systems`: the machine window, reels and coins.
 - `Content/Items`, `Content/Tiles`: items and tiles.
+- `Content/Mellboy`: the boss, his projectiles, voice and items.
 - `Localization`: Russian and English texts.
 
 Author: Vatrushki. Music and sounds belong to their authors. Terraria belongs to Re-Logic; this is an unofficial fan mod.

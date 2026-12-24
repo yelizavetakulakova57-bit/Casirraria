@@ -14,6 +14,13 @@ English description below
 🌙 Лунная деп-машина: почти всегда молчит, зато потом...
 10 люминитовых слитков + 15 проводов, древний манипулятор
 
+🎤 Босс Меллбой (хардмод)
+Деньгомат в одной руке, кальян в другой, а на половине здоровья он крутит барабаны и бьёт тем, что выпало
+Призыв: Приглашение на стрим
+5 фишек казино + 5 золотых или платиновых слитков + 3 души света + 3 души ночи, наковальня
+Фишки иногда выпадают вместе с выигрышем на автоматах
+Награда: аксессуар «Фарт Меллбоя», с ним джекпоты выпадают чаще
+
 🎮 Как пользоваться?
 Поставь автомат и нажми на него ПКМ
 Выбери монету: серебро, золото или платина
@@ -25,10 +32,9 @@ English description below
 Чем реже символ и длиннее цепочка, тем больше приз
 🥮 На новых автоматах ищи золотую букву V! С любовью от vatrushki_world
 
-Ставки только на игровые монеты, реальных денег в моде нет.
+*Ставки только на игровые монеты, реальных денег в моде нет.
 
 Наш ТГК: VatruskiWorld
-Исходный код: https://github.com/yelizavetakulakova57-bit/Casirraria
 
 🇬🇧 English
 Slot machines right inside your Terraria world, made by the Vatrushki! Try your luck and win (or lose 😈) coins without leaving the game.
@@ -45,6 +51,13 @@ Slot machines right inside your Terraria world, made by the Vatrushki! Try your 
 🌙 Lunar Slot Machine: almost always silent, but when it isn't...
 10 Luminite Bars + 15 Wire, Ancient Manipulator
 
+🎤 Mellboy, the boss (hardmode)
+A money gun in one hand, a hookah in the other, and at half health he spins the reels and attacks with whatever lands
+Summon item: Stream Invite
+5 Casino Chips + 5 Gold or Platinum Bars + 3 Souls of Light + 3 Souls of Night, Anvil
+Chips sometimes come with a win on the slot machines
+Reward: the Mellboy's Luck accessory, which makes jackpots land more often
+
 🎮 How to play
 Place a machine and right-click it
 Pick a coin: silver, gold or platinum
@@ -56,6 +69,5 @@ Line up equal symbols in a row, starting from the left reel: on any of the three
 The rarer the symbol and the longer the run, the bigger the prize
 🥮 On the new machines, look for the golden letter V! With love from vatrushki_world
 
-Bets use in-game coins only, there is no real money in this mod.
+*Bets use in-game coins only, there is no real money in this mod.
 
-Source code: https://github.com/yelizavetakulakova57-bit/Casirraria

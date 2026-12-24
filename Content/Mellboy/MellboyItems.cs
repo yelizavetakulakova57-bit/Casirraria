@@ -1,6 +1,7 @@
 using Casirraria.Content.Systems;
 using Terraria;
 using Terraria.Audio;
+using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -49,7 +50,7 @@ namespace Casirraria.Content.Mellboy
             if (player.whoAmI != Main.myPlayer)
                 return true;
 
-            SoundEngine.PlaySound(SoundID.Roar, player.position);
+            SoundEngine.PlaySound(MellboyVoice.Effect("Invite", 0.65f) with { PitchVariance = 0f }, player.position);
             int type = ModContent.NPCType<Mellboy>();
             if (Main.netMode == NetmodeID.MultiplayerClient)
                 NetMessage.SendData(MessageID.SpawnBossUseLicenseStartEvent, number: player.whoAmI, number2: type);
@@ -86,7 +87,32 @@ namespace Casirraria.Content.Mellboy
     public class CasinoPlayer : ModPlayer
     {
         public bool Lucky;
+        private int nextShotIn;
 
         public override void ResetEffects() => Lucky = false;
+
+        /// <summary> Shortens the invincibility after a shot of the boss, so that the next shot counts too. </summary>
+        public void AllowNextShot(int ticks) => nextShotIn = ticks;
+
+        public override void Kill(double damage, int hitDirection, bool pvp, PlayerDeathReason damageSource)
+        {
+            int boss = NPC.FindFirstNPC(ModContent.NPCType<Mellboy>());
+            if (boss < 0)
+                return;
+
+            MellboyVoice.Interrupt("Money");
+            ((Mellboy)Main.npc[boss].ModNPC).Say("Kill");
+        }
+
+        // The game sets its own time after the hit hooks, so ours is applied at the end of the frame.
+        public override void PostUpdate()
+        {
+            if (nextShotIn == 0)
+                return;
+
+            ref int cooldown = ref Player.hurtCooldowns[ImmunityCooldownID.Bosses];
+            cooldown = System.Math.Min(cooldown, nextShotIn);
+            nextShotIn = 0;
+        }
     }
 }

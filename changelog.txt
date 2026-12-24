@@ -1,3 +1,23 @@
+[h1]🎤 Обнова 0.4.0: босс Меллбой[/h1]
+[list]
+[*]Новый босс хардмода: деньгомат в одной руке, кальян в другой
+[*]На половине здоровья он крутит барабаны, и что выпало, тем и бьёт. А если выпало V V V, прилетает ему самому
+[*]Призыв: Приглашение на стрим. 5 фишек казино + 5 золотых или платиновых слитков + 3 души света + 3 души ночи, наковальня
+[*]Фишки казино иногда выпадают вместе с выигрышем на автоматах
+[*]Награда: аксессуар «Фарт Меллбоя», с ним джекпоты выпадают чаще
+[*]У босса свои фразы и звуки
+[/list]
+
+[h1]🎤 Update 0.4.0: Mellboy, the boss[/h1]
+[list]
+[*]A new hardmode boss: a money gun in one hand, a hookah in the other
+[*]At half health he spins the reels and attacks with whatever lands. And if it is V V V, he hurts himself
+[*]Summon him with a Stream Invite: 5 Casino Chips + 5 Gold or Platinum Bars + 3 Souls of Light + 3 Souls of Night, Anvil
+[*]Casino Chips sometimes come with a win on the slot machines
+[*]Reward: the Mellboy's Luck accessory, which makes jackpots land more often
+[*]The boss has his own phrases and sounds
+[/list]
+
 [h1]🎰 Большая обнова 0.3.1[/h1]
 
 [b]Новое[/b]

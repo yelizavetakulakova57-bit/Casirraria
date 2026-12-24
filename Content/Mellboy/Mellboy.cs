@@ -45,6 +45,8 @@ namespace Casirraria.Content.Mellboy
         private byte attack;
         private byte reelResult;
         private float recoil;
+        private int moveSoundIn;
+        private bool saidLowLife;
 
         // These two are synced by the game itself.
         private State Current => (State)(int)NPC.ai[0];
@@ -104,8 +106,8 @@ namespace Casirraria.Content.Mellboy
             NPC.boss = true;
             NPC.npcSlots = 10f;
             NPC.aiStyle = -1;
-            NPC.HitSound = SoundID.NPCHit1;
-            NPC.DeathSound = SoundID.NPCDeath10;
+            NPC.HitSound = MellboyVoice.Effect("Hit", 0.6f);
+            NPC.DeathSound = MellboyVoice.Effect("Defeat", 0.7f);
             NPC.value = Item.buyPrice(gold: 15);
             Music = MusicID.Boss3;
         }
@@ -146,6 +148,8 @@ namespace Casirraria.Content.Mellboy
 
         public override bool CanHitPlayer(Player target, ref int cooldownSlot) => Current is not (State.Rage or State.Reels or State.Stunned);
 
+        public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo) => MellboyVoice.PlayerHit();
+
         public override void AI()
         {
             if (NPC.target < 0 || NPC.target >= Main.maxPlayers || Target.dead || !Target.active)
@@ -173,6 +177,13 @@ namespace Casirraria.Content.Mellboy
             {
                 Switch(State.Rage);
                 return;
+            }
+
+            if (enraged && !saidLowLife && NPC.life < NPC.lifeMax * 0.15f)
+            {
+                saidLowLife = true;
+                Say("LowLife");
+                MellboyVoice.Interrupt("Red");
             }
 
             switch (Current)
@@ -214,7 +225,7 @@ namespace Casirraria.Content.Mellboy
             if (Timer > 30 && Timer % (enraged ? 16 : 22) == 0)
             {
                 Vector2 bowl = HookahPosition - new Vector2(0, 48);
-                Shoot<Steam>(bowl, bowl.DirectionTo(Target.Center).RotatedByRandom(0.5f) * Main.rand.NextFloat(6f, 10f), SteamDamage);
+                Shoot<Steam>(bowl, bowl.DirectionTo(Target.Center).RotatedByRandom(0.3f) * Main.rand.NextFloat(7f, 10f), SteamDamage, 1f);
                 SoundEngine.PlaySound(SoundID.Item34 with { Volume = 0.6f }, NPC.Center);
             }
 
@@ -228,6 +239,9 @@ namespace Casirraria.Content.Mellboy
             const int windUp = 35;
             int step = (int)Timer % cycle;
 
+            if (step == 1)
+                SoundEngine.PlaySound(MellboyVoice.Effect("WindUp", 0.6f), NPC.Center);
+
             if (step < windUp)
             {
                 // Backs away and shakes before every dash.
@@ -238,7 +252,7 @@ namespace Casirraria.Content.Mellboy
             {
                 NPC.velocity = NPC.DirectionTo(Target.Center) * (enraged ? 24f : 20f);
                 NPC.netUpdate = true;
-                SoundEngine.PlaySound(SoundID.Roar with { Pitch = 0.3f, Volume = 0.8f }, NPC.Center);
+                SoundEngine.PlaySound(MellboyVoice.Effect("Dash", 0.9f), NPC.Center);
             }
             else if (step > windUp + 25)
             {
@@ -257,7 +271,8 @@ namespace Casirraria.Content.Mellboy
             if (Timer == 2)
             {
                 Say("Rage");
-                SoundEngine.PlaySound(SoundID.ForceRoar, NPC.Center);
+                MellboyVoice.Interrupt("NotPolite");
+                SoundEngine.PlaySound(MellboyVoice.Effect("Rage", 0.35f), NPC.Center);
             }
 
             if (Timer >= 90)
@@ -282,7 +297,10 @@ namespace Casirraria.Content.Mellboy
                 SoundEngine.PlaySound(SoundID.Tink with { Pitch = Timer / 200f }, NPC.Center);
 
             if (Timer >= ReelsTime)
+            {
                 Switch(ReelResults[reelResult]);
+                Talk();
+            }
         }
 
         private static byte PickReel()
@@ -339,7 +357,7 @@ namespace Casirraria.Content.Mellboy
                     if (i == gap || i == (gap + 1) % count || i == (gap + 2) % count)
                         continue;
                     Vector2 direction = (MathHelper.TwoPi * i / count).ToRotationVector2();
-                    Shoot<Steam>(Target.Center + direction * 480, -direction * 6.5f, SteamDamage);
+                    Shoot<Steam>(Target.Center + direction * 480, -direction * 8.5f, SteamDamage);
                 }
             }
 
@@ -382,8 +400,29 @@ namespace Casirraria.Content.Mellboy
                 Switch((State)(attack % 3));
             }
 
-            if (Main.rand.NextBool(3))
-                Say("Taunt" + Main.rand.Next(1, 5));
+            if (!Main.rand.NextBool(3))
+                Talk();
+        }
+
+        // A phrase about the attack that has just begun. Some of them are voiced.
+        private void Talk()
+        {
+            if (Current == State.Stunned)
+                return;
+
+            int line = Main.rand.Next(1, 4);
+            Say(Current.ToString() + line);
+
+            string voice = (Current, line) switch
+            {
+                (State.MoneyGun, 1) => "Bem1",
+                (State.MoneyGun, 2) => "Bem2",
+                (State.Dash, 1) => "Am",
+                (State.Dash, 2) => "Faster",
+                _ => null
+            };
+            if (voice != null)
+                MellboyVoice.Line(voice);
         }
 
         private void Switch(State state)
@@ -398,18 +437,24 @@ namespace Casirraria.Content.Mellboy
             Vector2 way = Target.Center + offset - NPC.Center;
             Vector2 wanted = way.SafeNormalize(Vector2.Zero) * MathF.Min(speed + way.Length() / 120f, way.Length() / 10f);
             NPC.velocity = Vector2.Lerp(NPC.velocity, wanted, 0.08f);
+
+            if (--moveSoundIn <= 0 && NPC.velocity.Length() > 7f)
+            {
+                moveSoundIn = 50;
+                SoundEngine.PlaySound(MellboyVoice.Effect("Move", 0.5f), NPC.Center);
+            }
         }
 
         // Projectiles belong to the server or to the single player.
-        private void Shoot<T>(Vector2 position, Vector2 velocity, int damage) where T : ModProjectile
+        private void Shoot<T>(Vector2 position, Vector2 velocity, int damage, float ai1 = 0f) where T : ModProjectile
         {
             if (Authority)
                 Projectile.NewProjectile(NPC.GetSource_FromAI(), position, velocity, ModContent.ProjectileType<T>(),
-                    NPC.GetAttackDamage_ForProjectiles(damage, damage * 0.85f), 1f, Main.myPlayer);
+                    NPC.GetAttackDamage_ForProjectiles(damage, damage * 0.85f), 1f, Main.myPlayer, 0f, ai1);
         }
 
         // Every client sees the phrase in its own language. In multiplayer the server does not talk.
-        private void Say(string key)
+        public void Say(string key)
         {
             if (Main.dedServ)
                 return;
@@ -418,8 +463,13 @@ namespace Casirraria.Content.Mellboy
             CombatText.NewText(area, Color.Gold, Language.GetTextValue("Mods.Casirraria.NPCs.Mellboy." + key), true);
         }
 
-        public override void OnKill()
+        // Unlike OnKill, this one also runs for the players on a server.
+        public override void HitEffect(NPC.HitInfo hit)
         {
+            if (NPC.life > 0)
+                return;
+
+            MellboyVoice.Interrupt("Island");
             for (int i = 0; i < 60; i++)
                 Dust.NewDust(NPC.position, NPC.width, NPC.height, DustID.GoldCoin, Main.rand.NextFloat(-8, 8), Main.rand.NextFloat(-10, 2));
         }

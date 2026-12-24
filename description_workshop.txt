@@ -16,6 +16,15 @@
 10 люминитовых слитков + 15 проводов, древний манипулятор
 [/list]
 
+[h1]🎤 Босс Меллбой (хардмод)[/h1]
+[list]
+[*]Деньгомат в одной руке, кальян в другой, а на половине здоровья он крутит барабаны и бьёт тем, что выпало
+[*]Призыв: [b]Приглашение на стрим[/b]
+5 фишек казино + 5 золотых или платиновых слитков + 3 души света + 3 души ночи, наковальня
+[*]Фишки иногда выпадают вместе с выигрышем на автоматах
+[*]Награда: аксессуар «Фарт Меллбоя», с ним джекпоты выпадают чаще
+[/list]
+
 [h1]🎮 Как пользоваться?[/h1]
 [list]
 [*]Поставь автомат и нажми на него ПКМ
@@ -31,10 +40,9 @@
 [*]🥮 На новых автоматах ищи золотую букву V! С любовью от vatrushki_world
 [/list]
 
-Ставки только на игровые монеты, реальных денег в моде нет.
+*Ставки только на игровые монеты, реальных денег в моде нет.
 
 Наш ТГК: VatruskiWorld
-Исходный код: [url=https://github.com/yelizavetakulakova57-bit/Casirraria]GitHub[/url]
 
 [hr][/hr]
 
@@ -55,6 +63,15 @@ Slot machines right inside your Terraria world, made by the Vatrushki! Try your 
 10 Luminite Bars + 15 Wire, Ancient Manipulator
 [/list]
 
+[h1]🎤 Mellboy, the boss (hardmode)[/h1]
+[list]
+[*]A money gun in one hand, a hookah in the other, and at half health he spins the reels and attacks with whatever lands
+[*]Summon item: [b]Stream Invite[/b]
+5 Casino Chips + 5 Gold or Platinum Bars + 3 Souls of Light + 3 Souls of Night, Anvil
+[*]Chips sometimes come with a win on the slot machines
+[*]Reward: the Mellboy's Luck accessory, which makes jackpots land more often
+[/list]
+
 [h1]🎮 How to play[/h1]
 [list]
 [*]Place a machine and right-click it
@@ -70,6 +87,5 @@ Slot machines right inside your Terraria world, made by the Vatrushki! Try your 
 [*]🥮 On the new machines, look for the golden letter V! With love from vatrushki_world
 [/list]
 
-Bets use in-game coins only, there is no real money in this mod.
+*Bets use in-game coins only, there is no real money in this mod.
 
-Source code: [url=https://github.com/yelizavetakulakova57-bit/Casirraria]GitHub[/url]
