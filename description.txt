@@ -1,16 +1,18 @@
+English description below
+
 Мод от самих Ватрушек, добавляющий в игру Дэп-машины прямо в мире Terraria! Испытай удачу и заработай (или потеряй 😈) монеты, не выходя из игры.
 
 🎰 Пять автоматов для разных этапов игры
 🍒 Игровой автомат: та самая «Фруктовая удача»
-   10 железных или свинцовых слитков + 10 проводов, наковальня
+10 железных или свинцовых слитков + 10 проводов, наковальня
 🔴 Багряная Возня: платит понемногу, зато часто
-   10 багрянтиновых или демонитовых слитков + 10 любой древесины, наковальня
+10 багрянтиновых или демонитовых слитков + 10 любой древесины, наковальня
 💀 Костлявая Бурмалда: золотая середина
-   20 костей + 15 проводов, наковальня
+20 костей + 15 проводов, наковальня
 🦄 Святая Зевсятинка: платит редко, но метко
-   10 святых слитков + 15 проводов, мифриловая/орихалковая наковальня
+10 святых слитков + 15 проводов, мифриловая или орихалковая наковальня
 🌙 Лунная деп-машина: почти всегда молчит, зато потом...
-   10 люминитовых слитков + 15 проводов, древний манипулятор
+10 люминитовых слитков + 15 проводов, древний манипулятор
 
 🎮 Как пользоваться?
 Поставь автомат и нажми на него ПКМ
@@ -21,6 +23,39 @@
 💎 Как выиграть?
 Собери одинаковые символы подряд, начиная с левого барабана: на любой из трёх строк или на двух ломаных линиях
 Чем реже символ и длиннее цепочка, тем больше приз
-🥮 Самый редкий символ на новых автоматах: золотая буква V! С любовью от vatrushki_world
+🥮 На новых автоматах ищи золотую букву V! С любовью от vatrushki_world
+
+Ставки только на игровые монеты, реальных денег в моде нет.
 
 Наш ТГК: VatruskiWorld
+Исходный код: https://github.com/yelizavetakulakova57-bit/Casirraria
+
+🇬🇧 English
+Slot machines right inside your Terraria world, made by the Vatrushki! Try your luck and win (or lose 😈) coins without leaving the game.
+
+🎰 Five machines for different stages of the game
+🍒 Slot Machine: the original one, with fruits
+10 Iron or Lead Bars + 10 Wire, Anvil
+🔴 Crimson Fuss: pays small, but often
+10 Crimtane or Demonite Bars + 10 of any Wood, Anvil
+💀 Bony Slots: the golden mean
+20 Bones + 15 Wire, Anvil
+🦄 Holy Zeus Machine: pays rarely, but well
+10 Hallowed Bars + 15 Wire, Mythril or Orichalcum Anvil
+🌙 Lunar Slot Machine: almost always silent, but when it isn't...
+10 Luminite Bars + 15 Wire, Ancient Manipulator
+
+🎮 How to play
+Place a machine and right-click it
+Pick a coin: silver, gold or platinum
+Set the bet with plus and minus (right-click changes it by 10)
+Spin! Or turn on Auto and let the machine spin by itself
+
+💎 How to win
+Line up equal symbols in a row, starting from the left reel: on any of the three rows or on the two zigzag lines
+The rarer the symbol and the longer the run, the bigger the prize
+🥮 On the new machines, look for the golden letter V! With love from vatrushki_world
+
+Bets use in-game coins only, there is no real money in this mod.
+
+Source code: https://github.com/yelizavetakulakova57-bit/Casirraria

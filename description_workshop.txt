@@ -1,26 +1,75 @@
+[i]English description below[/i]
+
 Мод от самих Ватрушек, добавляющий в игру Дэп-машины прямо в мире Terraria! Испытай удачу и заработай (или потеряй 😈) монеты, не выходя из игры.
 
-🎰 Пять автоматов для разных этапов игры
-🍒 Игровой автомат: та самая «Фруктовая удача»
-   10 железных или свинцовых слитков + 10 проводов, наковальня
-🔴 Багряная Возня: платит понемногу, зато часто
-   10 багрянтиновых или демонитовых слитков + 10 любой древесины, наковальня
-💀 Костлявая Бурмалда: золотая середина
-   20 костей + 15 проводов, наковальня
-🦄 Святая Зевсятинка: платит редко, но метко
-   10 святых слитков + 15 проводов, мифриловая/орихалковая наковальня
-🌙 Лунная деп-машина: почти всегда молчит, зато потом...
-   10 люминитовых слитков + 15 проводов, древний манипулятор
+[h1]🎰 Пять автоматов для разных этапов игры[/h1]
+[list]
+[*]🍒 [b]Игровой автомат[/b]: та самая «Фруктовая удача»
+10 железных или свинцовых слитков + 10 проводов, наковальня
+[*]🔴 [b]Багряная Возня[/b]: платит понемногу, зато часто
+10 багрянтиновых или демонитовых слитков + 10 любой древесины, наковальня
+[*]💀 [b]Костлявая Бурмалда[/b]: золотая середина
+20 костей + 15 проводов, наковальня
+[*]🦄 [b]Святая Зевсятинка[/b]: платит редко, но метко
+10 святых слитков + 15 проводов, мифриловая или орихалковая наковальня
+[*]🌙 [b]Лунная деп-машина[/b]: почти всегда молчит, зато потом...
+10 люминитовых слитков + 15 проводов, древний манипулятор
+[/list]
 
-🎮 Как пользоваться?
-Поставь автомат и нажми на него ПКМ
-Выбери монету: серебро, золото или платина
-Выбери ставку плюсом и минусом (ПКМ меняет сразу на 10)
-Крути! Или включи «Авто», и автомат будет крутить сам
+[h1]🎮 Как пользоваться?[/h1]
+[list]
+[*]Поставь автомат и нажми на него ПКМ
+[*]Выбери монету: серебро, золото или платина
+[*]Выбери ставку плюсом и минусом (ПКМ меняет сразу на 10)
+[*]Крути! Или включи «Авто», и автомат будет крутить сам
+[/list]
 
-💎 Как выиграть?
-Собери одинаковые символы подряд, начиная с левого барабана: на любой из трёх строк или на двух ломаных линиях
-Чем реже символ и длиннее цепочка, тем больше приз
-🥮 Самый редкий символ на новых автоматах: золотая буква V! С любовью от vatrushki_world
+[h1]💎 Как выиграть?[/h1]
+[list]
+[*]Собери одинаковые символы подряд, начиная с левого барабана: на любой из трёх строк или на двух ломаных линиях
+[*]Чем реже символ и длиннее цепочка, тем больше приз
+[*]🥮 На новых автоматах ищи золотую букву V! С любовью от vatrushki_world
+[/list]
+
+Ставки только на игровые монеты, реальных денег в моде нет.
 
 Наш ТГК: VatruskiWorld
+Исходный код: [url=https://github.com/yelizavetakulakova57-bit/Casirraria]GitHub[/url]
+
+[hr][/hr]
+
+[h1]🇬🇧 English[/h1]
+Slot machines right inside your Terraria world, made by the Vatrushki! Try your luck and win (or lose 😈) coins without leaving the game.
+
+[h1]🎰 Five machines for different stages of the game[/h1]
+[list]
+[*]🍒 [b]Slot Machine[/b]: the original one, with fruits
+10 Iron or Lead Bars + 10 Wire, Anvil
+[*]🔴 [b]Crimson Fuss[/b]: pays small, but often
+10 Crimtane or Demonite Bars + 10 of any Wood, Anvil
+[*]💀 [b]Bony Slots[/b]: the golden mean
+20 Bones + 15 Wire, Anvil
+[*]🦄 [b]Holy Zeus Machine[/b]: pays rarely, but well
+10 Hallowed Bars + 15 Wire, Mythril or Orichalcum Anvil
+[*]🌙 [b]Lunar Slot Machine[/b]: almost always silent, but when it isn't...
+10 Luminite Bars + 15 Wire, Ancient Manipulator
+[/list]
+
+[h1]🎮 How to play[/h1]
+[list]
+[*]Place a machine and right-click it
+[*]Pick a coin: silver, gold or platinum
+[*]Set the bet with plus and minus (right-click changes it by 10)
+[*]Spin! Or turn on Auto and let the machine spin by itself
+[/list]
+
+[h1]💎 How to win[/h1]
+[list]
+[*]Line up equal symbols in a row, starting from the left reel: on any of the three rows or on the two zigzag lines
+[*]The rarer the symbol and the longer the run, the bigger the prize
+[*]🥮 On the new machines, look for the golden letter V! With love from vatrushki_world
+[/list]
+
+Bets use in-game coins only, there is no real money in this mod.
+
+Source code: [url=https://github.com/yelizavetakulakova57-bit/Casirraria]GitHub[/url]

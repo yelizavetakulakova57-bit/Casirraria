@@ -1,0 +1,47 @@
+[h1]🎰 Большая обнова 0.3.1[/h1]
+
+[b]Новое[/b]
+[list]
+[*]Четыре новых автомата: Багряная Возня, Костлявая Бурмалда, Святая Зевсятинка и Лунная деп-машина
+[*]У каждого свои символы и свой характер: один платит часто и понемногу, другой почти всегда молчит, зато потом...
+[*]Выигрывают уже три одинаковых символа подряд, а на Багряной Возне два. Раньше нужны были все пять
+[*]Ставить можно серебро, золото или платину, а не только золото
+[*]Кнопка «Авто»: автомат крутит сам, пока её не выключишь или пока не кончатся монеты
+[*]Золотая буква V: редкий символ на новых автоматах, привет от vatrushki_world
+[*]Рецепты принимают ту руду, которая есть в твоём мире: железо или свинец, багрянтин или демонит
+[*]Полный перевод на английский
+[/list]
+
+[b]Исправлено[/b]
+[list]
+[*]Ставку больше нельзя поменять, пока барабаны крутятся
+[*]Если выйти из мира во время спина, выигрыш не пропадёт
+[*]Окно закрывается само, если отойти от автомата
+[*]Баланс показывает все монеты, а не только золото
+[/list]
+
+Старые золотые автоматы в твоих мирах останутся на месте.
+
+[h1]🎰 Big update 0.3.1[/h1]
+
+[b]New[/b]
+[list]
+[*]Four new machines: Crimson Fuss, Bony Slots, Holy Zeus Machine and Lunar Slot Machine
+[*]Each has its own symbols and temper: one pays small but often, another stays silent almost all the time, and then...
+[*]Three equal symbols in a row already win, and two on Crimson Fuss. It used to take all five
+[*]Bet silver, gold or platinum instead of gold only
+[*]Auto button: the machine spins by itself until you turn it off or run out of coins
+[*]Golden letter V: a rare symbol on the new machines, greetings from vatrushki_world
+[*]Recipes accept whichever ore your world has: iron or lead, crimtane or demonite
+[*]Full English translation
+[/list]
+
+[b]Fixed[/b]
+[list]
+[*]The bet can no longer be changed while the reels are spinning
+[*]Leaving the world during a spin no longer loses the win
+[*]The window closes by itself when you walk away from the machine
+[*]The balance shows all coins, not only gold
+[/list]
+
+Golden machines already placed in your worlds will stay where they are.

@@ -1,4 +1,4 @@
 displayName = Casirraria
 author = Vatrushki
-version = 0.3.0
+version = 0.3.1
 buildIgnore = *.csproj, *.md, .git*, obj\*, bin\*, .vs\*, Properties\*

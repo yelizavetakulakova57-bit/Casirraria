@@ -56,15 +56,15 @@ Tiles: {
 RecipeGroups.EvilBar: Crimtane or Demonite Bar
 
 UI: {
-	Balance: On you:
+	Balance: Carrying:
 	Win: Win: {0}
 	Jackpot: JACKPOT! {0}
 	MascotWin: V FOR VATRUSHKI! {0}
 	AutoOn: "Auto: on"
 	AutoOff: "Auto: off"
-	Lose1: One more, the jackpot is coming for sure
-	Lose2: Another deposit?
-	Lose3: Your jackpot is still ahead
+	Lose1: Go again, next one is a jackpot for sure
+	Lose2: One more deposit?
+	Lose3: Your jackpot is still on its way
 	NoMoney: Not enough coins!
 
 	Coins: {
